@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+  /* ===== Reset & Base ===== */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --bg: #0f172a;
+    --bg-gradient: radial-gradient(circle at 20% 20%, #1e1b4b 0%, #0f172a 60%);
+    --star-empty: #334155;
+    --star-gold: #fbbf24;
+    --star-gold-glow: rgba(251, 191, 36, 0.55);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --card-bg: rgba(30, 41, 59, 0.6);
+    --card-border: rgba(148, 163, 184, 0.15);
+    --radius: 20px;
+    --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    background-image: var(--bg-gradient);
+    color: var(--text);
+    padding: 2rem;
+  }
+
+  /* ===== Stars Container (card) ===== */
+  #stars-container {
+    display: flex;
+    gap: 0.5rem;
+    padding: 1.75rem 2.25rem;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow:
+      0 20px 40px -15px rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  /* ===== Star ===== */
+  .star {
+    font-size: 2.75rem;
+    line-height: 1;
+    color: var(--star-empty);
+    cursor: pointer;
+    user-select: none;
+    transition:
+      color var(--transition),
+      transform var(--transition),
+      filter var(--transition),
+      text-shadow var(--transition);
+  }
+
+  .star:hover {
+    transform: translateY(-4px) scale(1.15);
+  }
+
+  /* glow for gold stars (JS sets inline color, this adds the glow) */
+  .star[style*="gold"] {
+    filter: drop-shadow(0 0 8px var(--star-gold-glow));
+    text-shadow: 0 0 12px var(--star-gold-glow);
+  }
+
+  /* ===== Rating Text ===== */
+  #rating-text {
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    padding: 0.6rem 1.4rem;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: color var(--transition), border-color var(--transition);
+  }
+
+  /* when a rating is active (JS sets text starting with "Rating: [1-5]") */
+  #rating-text:not(:empty) {
+    color: var(--star-gold);
+    border-color: rgba(251, 191, 36, 0.35);
+    text-shadow: 0 0 10px var(--star-gold-glow);
+  }
+
+  /* ===== Light theme fallback for accessibility ===== */
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f8fafc;
+      --bg-gradient: radial-gradient(circle at 20% 20%, #e0e7ff 0%, #f8fafc 60%);
+      --star-empty: #cbd5e1;
+      --text: #0f172a;
+      --muted: #64748b;
+      --card-bg: rgba(255, 255, 255, 0.7);
+      --card-border: rgba(15, 23, 42, 0.08);
+    }
+
+    #stars-container {
+      box-shadow:
+        0 20px 40px -15px rgba(15, 23, 42, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+  }
+
+  /* ===== Small screens ===== */
+  @media (max-width: 420px) {
+    .star {
+      font-size: 2.1rem;
+    }
+
+    #stars-container {
+      gap: 0.25rem;
+      padding: 1.25rem 1.5rem;
+    }
+
+    #rating-text {
+      font-size: 1rem;
+    }
+  }
+
+  /* ===== Reduced motion ===== */
+  @media (prefers-reduced-motion: reduce) {
+    .star,
+    #rating-text {
+      transition: none;
+    }
+
+    .star:hover {
+      transform: none;
+    }
+  }
+
+  </style>
+  <title>Dynamic Rating System</title>
+  
+</head>
+
+<body>
+  <div id="stars-container">
+    <span class="star" data-value="1">★</span>
+    <span class="star" data-value="2">★</span>
+    <span class="star" data-value="3">★</span>
+    <span class="star" data-value="4">★</span>
+    <span class="star" data-value="5">★</span>
+  </div>
+  <p id="rating-text">Rating: 0</p>
+
+
+
+  <script src="src/js/index.js"></script>
+</body>
+
+</html>

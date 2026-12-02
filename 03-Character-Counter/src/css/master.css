@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+
+@theme {
+    --color-number1: #243c5a;
+    --color-primary: rgb(200, 160, 80, 0.8);
+    --text-header: 50px;
+    --spacing-big: 200px;
+    --shadow-top: 0px 50px 50px 30px #556324;
+    --animate-jadid: anime2 1s alternate infinite;
+
+
+
+}
+
+
+
+@layer components {}
+
+@layer base {
+
+
+    body {
+        @apply font-['anton'];
+    }
+
+}
+
+@layer utilities {
+    .row {
+        @apply flex flex-wrap w-full h-full justify-center
+    }
+
+    .btnmenu {
+        @apply w-fit h-fit px-3 py-2 rounded-2xl flex justify-center items-center bg-gray-700/15 border-2 shadow-[0_0_45px_1px_#32bd7c] no-underline text-2xl text-white
+    }
+
+    .bgcharacter {
+        @apply text-[#ffffff9a] text-[20px] absolute capitalize
+    }
+
+    .squareInCircle {
+        @apply flex justify-center items-center px-25 py-2 w-45 h-25 border-2 border-blue-600 bg-blue-300 rounded-2xl absolute hidden lg:flex
+    }
+}
+
+@keyframes anime1 {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+
+@keyframes anime2 {
+
+    0%,
+    100% {
+        transform: rotate(-3deg);
+    }
+
+    50% {
+        transform: rotate(3deg);
+    }
+
+}
+
+@keyframes animetop {
+    to {
+        bottom: 900px;
+    }
+
+}

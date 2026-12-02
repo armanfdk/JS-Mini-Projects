@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character Counter</title>
+    <style>
+        
+  /* ===== Reset & Base ===== */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --bg: #0f172a;
+    --bg-gradient: radial-gradient(circle at 20% 20%, #1e1b4b 0%, #0f172a 60%);
+    --card-bg: rgba(30, 41, 59, 0.55);
+    --card-border: rgba(148, 163, 184, 0.18);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #818cf8;
+    --accent-glow: rgba(129, 140, 248, 0.35);
+    --danger: #f87171;
+    --danger-glow: rgba(248, 113, 113, 0.35);
+    --radius: 18px;
+    --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    background-image: var(--bg-gradient);
+    color: var(--text);
+    padding: 2rem;
+  }
+
+  /* ===== Textarea ===== */
+  #text-input {
+    width: 100%;
+    max-width: 520px;
+    min-height: 180px;
+    resize: vertical;
+    padding: 1.25rem 1.4rem;
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow:
+      0 20px 40px -15px rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    outline: none;
+    transition:
+      border-color var(--transition),
+      box-shadow var(--transition),
+      background var(--transition);
+  }
+
+  #text-input::placeholder {
+    color: var(--muted);
+    opacity: 0.8;
+  }
+
+  #text-input:hover {
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+
+  #text-input:focus {
+    border-color: var(--accent);
+    box-shadow:
+      0 0 0 4px var(--accent-glow),
+      0 20px 40px -15px rgba(0, 0, 0, 0.6);
+    background: rgba(30, 41, 59, 0.75);
+  }
+
+  /* ===== Counter paragraph ===== */
+  body > p {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.35rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    color: var(--muted);
+    padding: 0.5rem 0.25rem;
+    transition: color var(--transition);
+  }
+
+  #char-count {
+    font-weight: 700;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums; /* prevents width jitter as numbers change */
+    transition: color var(--transition), text-shadow var(--transition);
+  }
+
+  /* ===== Warning state (JS sets inline color: red on #char-count) ===== */
+  #char-count[style*="red"] {
+    color: var(--danger) !important;
+    text-shadow: 0 0 10px var(--danger-glow);
+  }
+
+  /* pulse animation when over limit */
+  @keyframes pulse-danger {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.06); }
+  }
+
+  #char-count[style*="red"] {
+    display: inline-block;
+    animation: pulse-danger 1.2s ease-in-out infinite;
+  }
+
+  /* ===== Light theme fallback ===== */
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f8fafc;
+      --bg-gradient: radial-gradient(circle at 20% 20%, #e0e7ff 0%, #f8fafc 60%);
+      --card-bg: rgba(255, 255, 255, 0.75);
+      --card-border: rgba(15, 23, 42, 0.1);
+      --text: #0f172a;
+      --muted: #64748b;
+    }
+
+    #text-input {
+      box-shadow:
+        0 20px 40px -15px rgba(15, 23, 42, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    #text-input:focus {
+      background: #ffffff;
+      box-shadow:
+        0 0 0 4px var(--accent-glow),
+        0 20px 40px -15px rgba(15, 23, 42, 0.15);
+    }
+  }
+
+  /* ===== Reduced motion ===== */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+
+  /* ===== Small screens ===== */
+  @media (max-width: 480px) {
+    #text-input {
+      min-height: 140px;
+      padding: 1rem 1.1rem;
+    }
+
+    body > p {
+      font-size: 0.85rem;
+    }
+  }
+
+    </style>
+</head>
+
+<body>
+    <textarea id="text-input" placeholder="Type something..."></textarea>
+    <p>Characters: <span id="char-count">0</span> / 100</p>
+
+
+
+<script src="src/js/index.js"></script>
+</body>
+
+</html>
