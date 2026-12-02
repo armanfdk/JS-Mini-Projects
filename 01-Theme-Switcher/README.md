@@ -1,13 +1,19 @@
-# Interactive Theme Switcher
+<div align="center">
+
+# 🌗 Interactive Theme Switcher
 
 A simple mini-project to practice JavaScript DOM manipulation. Toggle between light and dark themes with a smooth transition.
 
-## 🚀 Live Demo
+<br>
 
-[View Live Demo](لینک_آنلاین_خودت_رو_اینجا_بذار)
+[![Live Demo](https://img.shields.io/badge/View_Live_Demo-38B2AC?style=for-the-badge&logo=vercel&logoColor=white)](https://armanfdk.github.io/JS-Mini-Projects/01-Theme-Switcher/index.html)
+
+</div>
+
+---
 
 ## 🛠️ Built With
 
-*   HTML5
-*   CSS3 (Custom Properties & Transitions)
-*   Vanilla JavaScript (DOM Manipulation & Event Listeners)
+*   **HTML5**
+*   **CSS3** (Custom Properties & Transitions)
+*   **Vanilla JavaScript** (DOM Manipulation & Event Listeners)
