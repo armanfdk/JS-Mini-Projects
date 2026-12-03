@@ -24,27 +24,27 @@ As I continue my journey, new projects will be added regularly.
 
 1.  **Theme Switcher**
     *   *Description:* Toggle between light and dark themes with smooth transitions.
-    *   [View Project](./01-Theme-Switcher/)
+    *   [View Project](./01-Theme-Switcher/index.html)
 
 2.  **Dynamic Rating System**
     *   *Description:* Hover over stars to set a dynamic rating with glowing effects.
-    *   [View Project](./02-Rating-System/)
+    *   [View Project](./02-Rating-System/index.html)
 
 3.  **Character Counter**
     *   *Description:* Counts characters in real-time and shows a warning when exceeding the limit.
-    *   [View Project](./03-Character-Counter/)
+    *   [View Project](./03-Character-Counter/index.html)
 
 4.  **Simple Quiz App**
     *   *Description:* A basic quiz with immediate feedback and disabled states.
-    *   [View Project](./04-Quiz-App/)
+    *   [View Project](./04-Quiz-App/index.html)
 
 5.  **FAQ Accordion**
     *   *Description:* An interactive accordion menu to show/hide answers.
-    *   [View Project](./05-FAQ-Accordion-menu/)
+    *   [View Project](./05-FAQ-Accordion-menu/index.html)
 
 6.  **Pop-Up Modal**
     *   *Description:* A clean modal implementation with open/close logic.
-    *   [View Project](./06-Pop-Up/)
+    *   [View Project](./06-Pop-Up/index.html)
 
 ## 🧰 Built With
 
