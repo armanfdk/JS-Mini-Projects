@@ -2,11 +2,11 @@
 
 # 🚀 JavaScript Mini-Projects
 
-A growing collection of mini-projects built to practice Vanilla JavaScript, DOM manipulation, and modern UI design.
+A growing collection of interactive mini-projects built to practice Vanilla JavaScript, DOM manipulation, and modern UI design.
 
 <br>
 
-[![Live Demo](https://img.shields.io/badge/View_Live_Demo-38B2AC?style=for-the-badge&logo=vercel&logoColor=white)](https://armanfdk.github.io/JS-Mini-Projects/)
+[![View All Projects Live](https://img.shields.io/badge/View_All_Projects-38B2AC?style=for-the-badge&logo=vercel&logoColor=white)](https://armanfdk.github.io/JS-Mini-Projects/)
 
 </div>
 
@@ -14,43 +14,26 @@ A growing collection of mini-projects built to practice Vanilla JavaScript, DOM 
 
 ## 📖 About The Collection
 
-This repository is a continuous learning journey where I build small, interactive projects to master core JavaScript concepts. 
+This repository is my personal playground for continuous learning. Instead of just watching tutorials, I believe in building things to truly understand how JavaScript works under the hood.
 
-To maximize my learning efficiency, **I wrote all the JavaScript logic and DOM manipulation from scratch myself**. However, to save time and focus on functionality, I used **AI assistance for generating the CSS (Glassmorphism, Dark Theme, and Animations)**. 
+Each folder in this repository contains a small, self-contained project focused on a specific concept—ranging from basic DOM manipulation and event listeners to array methods like `map` and `filter`.
 
-As I continue my journey, new projects will be added regularly.
+### 💡 A Note on Development
+To maximize my learning efficiency and focus deeply on the JavaScript logic, **I write all the HTML and JS code myself from scratch**. However, to save time on design and focus on functionality, I use **AI assistance to generate the CSS** (including the dark theme, glassmorphism effects, and animations). 
 
-## 🛠️ Projects List
+New projects are added regularly as I continue my journey. 
 
-1.  **Theme Switcher**
-    *   *Description:* Toggle between light and dark themes with smooth transitions.
-    *   [View Project](./01-Theme-Switcher/index.html)
+## 🚀 How to Explore
 
-2.  **Dynamic Rating System**
-    *   *Description:* Hover over stars to set a dynamic rating with glowing effects.
-    *   [View Project](./02-Rating-System/index.html)
+To view the live projects and interact with them, simply click the big button at the top of this page or visit the link below:
 
-3.  **Character Counter**
-    *   *Description:* Counts characters in real-time and shows a warning when exceeding the limit.
-    *   [View Project](./03-Character-Counter/index.html)
+👉 **[https://armanfdk.github.io/JS-Mini-Projects/](https://armanfdk.github.io/JS-Mini-Projects/)**
 
-4.  **Simple Quiz App**
-    *   *Description:* A basic quiz with immediate feedback and disabled states.
-    *   [View Project](./04-Quiz-App/index.html)
-
-5.  **FAQ Accordion**
-    *   *Description:* An interactive accordion menu to show/hide answers.
-    *   [View Project](./05-FAQ-Accordion-menu/index.html)
-
-6.  **Pop-Up Modal**
-    *   *Description:* A clean modal implementation with open/close logic.
-    *   [View Project](./06-Pop-Up/index.html)
-
-## 🧰 Built With
+## 🧰 Core Technologies
 
 *   **HTML5**
-*   **CSS3** (AI-assisted: Custom Properties, Animations, Glassmorphism)
-*   **Vanilla JavaScript** (Self-written: DOM Manipulation, Event Listeners, Data Attributes, Array Methods)
+*   **CSS3** (AI-assisted styling)
+*   **Vanilla JavaScript** (Self-written logic)
 
 ---
 
