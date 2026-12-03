@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap');
+
+        *,
+        *::before,
+        *::after {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --ink: #071e1b;
+            --teal: #4fe3c1;
+            --gold: #ffb454;
+            --cream: #f2edda;
+            --line: rgba(79, 227, 193, .16);
+        }
+
+        html {
+            color-scheme: dark;
+        }
+
+        body {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: clamp(28px, 6vw, 72px) clamp(16px, 4vw, 48px);
+            font-family: "Space Grotesk", system-ui, sans-serif;
+            color: var(--cream);
+            background:
+                radial-gradient(90rem 50rem at 110% -10%, rgba(79, 227, 193, .08), transparent 60%),
+                radial-gradient(70rem 45rem at -20% 110%, rgba(255, 180, 84, .07), transparent 60%),
+                linear-gradient(160deg, #0a2723 0%, var(--ink) 55%, #0c2220 100%);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(rgba(242, 237, 218, .05) 1px, transparent 1.4px);
+            background-size: 26px 26px;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            left: -12vmax;
+            top: -14vmax;
+            width: 42vmax;
+            height: 42vmax;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(79, 227, 193, .14), transparent 62%);
+            animation: drift 16s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+
+        @keyframes drift {
+            to {
+                transform: translate(18vw, 14vh) scale(1.25);
+            }
+        }
+
+        ul {
+            position: relative;
+            z-index: 1;
+            width: min(720px, 100%);
+            list-style: none;
+            display: grid;
+            gap: clamp(14px, 2.4vw, 22px);
+            counter-reset: card;
+        }
+
+        ul::before {
+            content: "✦ tap a card to expand";
+            font-size: .7rem;
+            font-weight: 500;
+            letter-spacing: .42em;
+            text-transform: uppercase;
+            color: var(--teal);
+            opacity: .85;
+        }
+
+        li {
+            position: relative;
+            counter-increment: card;
+            padding: clamp(20px, 3vw, 28px) clamp(20px, 3.4vw, 30px);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .012));
+            box-shadow: 0 18px 40px -22px rgba(0, 0, 0, .65), inset 0 1px 0 rgba(255, 255, 255, .05);
+            overflow: hidden;
+            transition: transform .45s cubic-bezier(.22, 1, .36, 1),
+                border-color .35s ease,
+                box-shadow .45s ease,
+                background .35s ease;
+            animation: rise .65s cubic-bezier(.22, 1, .36, 1) both;
+        }
+
+        li:first-of-type {
+            animation-delay: .08s;
+        }
+
+        li:nth-of-type(2) {
+            animation-delay: .18s;
+        }
+
+        li:nth-of-type(3) {
+            animation-delay: .28s;
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+        }
+
+        li::before {
+            content: "0" counter(card);
+            position: absolute;
+            top: 6px;
+            right: 16px;
+            font-family: "Syne", sans-serif;
+            font-size: clamp(2.6rem, 6vw, 3.6rem);
+            font-weight: 800;
+            line-height: 1;
+            color: rgba(79, 227, 193, .06);
+            -webkit-text-stroke: 1px rgba(79, 227, 193, .28);
+            pointer-events: none;
+            transition: -webkit-text-stroke-color .35s ease, color .35s ease;
+        }
+
+        li:hover::before {
+            -webkit-text-stroke-color: rgba(255, 180, 84, .4);
+            color: rgba(255, 180, 84, .05);
+        }
+
+        li::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--teal), var(--gold));
+            transform: scaleY(0);
+            transform-origin: top;
+            transition: transform .5s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        li:hover::after,
+        li.is-open::after {
+            transform: scaleY(1);
+        }
+
+        li:hover {
+            transform: translateY(-4px);
+            border-color: rgba(79, 227, 193, .4);
+            box-shadow: 0 26px 50px -24px rgba(0, 0, 0, .7),
+                0 0 0 1px rgba(79, 227, 193, .08),
+                inset 0 1px 0 rgba(255, 255, 255, .07);
+        }
+
+        li.is-open {
+            border-color: rgba(255, 180, 84, .35);
+            background: linear-gradient(180deg, rgba(255, 180, 84, .06), rgba(255, 255, 255, .012));
+        }
+
+        /* ✅ گرید سه‌ستونه: عنوان چپ، آیکون دقیقاً وسط */
+        h3 {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+            align-items: center;
+            gap: 14px;
+            padding-right: clamp(48px, 9vw, 76px);
+            font-family: "Syne", sans-serif;
+            font-size: clamp(1.05rem, 1rem + 1vw, 1.35rem);
+            letter-spacing: .02em;
+            color: var(--cream);
+            cursor: pointer;
+            user-select: none;
+            transition: color .3s ease;
+        }
+
+        h3:hover {
+            color: #ffffff;
+        }
+
+        h3:active {
+            transform: scale(.995);
+        }
+
+        li.is-open h3 {
+            color: var(--gold);
+        }
+
+        strong {
+            position: relative;
+            font-weight: 700;
+        }
+
+        strong::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 100%;
+            bottom: -6px;
+            height: 2px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, var(--teal), var(--gold));
+            transition: right .45s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        h3:hover strong::after {
+            right: 0;
+        }
+
+        h3 span {
+            flex-shrink: 0;
+            display: inline-grid;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            background: rgba(79, 227, 193, .08);
+            transition: background .3s ease,
+                border-color .3s ease,
+                box-shadow .3s ease;
+        }
+
+        h3:hover span {
+            background: rgba(79, 227, 193, .16);
+        }
+
+        h3 span i {
+            display: block;
+            font-size: .8rem;
+            line-height: 1;
+            color: var(--teal);
+            transition: transform .55s cubic-bezier(.34, 1.56, .64, 1),
+                color .3s ease;
+        }
+
+        li.is-open h3 span {
+            border-color: rgba(255, 180, 84, .5);
+            background: rgba(255, 180, 84, .12);
+            box-shadow: 0 0 0 4px rgba(255, 180, 84, .06);
+        }
+
+        li.is-open h3 span i {
+            transform: rotate(180deg);
+            color: var(--gold);
+        }
+
+        p {
+            overflow: hidden;
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px dashed rgba(79, 227, 193, .25);
+            max-width: 62ch;
+            font-size: .97rem;
+            line-height: 1.95;
+            color: rgba(242, 237, 218, .72);
+            animation: reveal .6s cubic-bezier(.22, 1, .36, 1) both;
+            transition: height .45s cubic-bezier(.22, 1, .36, 1),
+                opacity .35s ease;
+        }
+
+        @keyframes reveal {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+        }
+
+        ::selection {
+            background: var(--gold);
+            color: var(--ink);
+        }
+
+        h3:focus-visible {
+            outline: 2px solid var(--teal);
+            outline-offset: 4px;
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(79, 227, 193, .25);
+            border-radius: 99px;
+        }
+
+        @media (max-width: 480px) {
+            li::before {
+                font-size: 2.2rem;
+                top: 10px;
+                right: 12px;
+            }
+
+            h3 {
+                padding-right: 44px;
+            }
+
+            h3 span {
+                width: 32px;
+                height: 32px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <ul>
+        <li>
+            <h3>
+                <strong>click here</strong>
+                <span><i class="fa-solid fa-chevron-down"></i></span>
+            </h3>
+            <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Illo ipsa recusandae libero corporis dolorum
+                maxime aspernatur. Aut, dolorum quia. Laboriosam dolor iure eius rem consectetur rerum autem quas
+                deserunt ratione. Lorem, ipsum dolor sit amet consectetur adipisicing elit. At, laudantium? Incidunt
+                atque veniam ex soluta ea, eaque saepe aliquam laborum dicta harum maxime porro, non corporis vel,
+                repellat enim magni!</p>
+        </li>
+        <li>
+            <h3>
+                <strong>click here</strong>
+                <span><i class="fa-solid fa-chevron-down"></i></span>
+            </h3>
+            <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Illo ipsa recusandae libero corporis dolorum
+                maxime autem quas
+                deserunt ratione.</p>
+        </li>
+        <li>
+            <h3>
+                <strong>click here</strong>
+                <span><i class="fa-solid fa-chevron-down"></i></span>
+            </h3>
+            <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Illo ipsa recusandae libero corporis dolorum
+                maxime aspernatur. Aut, dolorum quia. Laboriosam dolor iure eius rem consectetur rerum autem quas
+                deserunt ratione.</p>
+        </li>
+    </ul>
+</body>
+
+<script>
+    const _h3 = document.querySelectorAll('h3');
+    const _p = document.querySelectorAll('p');
+    _h3.forEach(function (val) {
+        val.addEventListener('click', function () {
+            if (val.nextElementSibling.getAttribute('data-status') == 'off') {
+                let _heightP = val.nextElementSibling.getAttribute('data-h');
+                val.nextElementSibling.style.height = _heightP + 'px';
+                val.nextElementSibling.dataset.status = 'on';
+            } else {
+                val.nextElementSibling.style.height = '0px';
+                val.nextElementSibling.dataset.status = 'off';
+            }
+
+        })
+    })
+    _p.forEach(function (val) {
+        val.setAttribute('data-h', val.clientHeight);
+        val.dataset.status = 'off';
+        val.style.height = '0';
+    })
+
+</script>
+
+</html>
