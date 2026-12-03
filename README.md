@@ -2,7 +2,7 @@
 
 # 🚀 JavaScript Mini-Projects
 
-A growing collection of mini-projects built to practice Vanilla JavaScript, DOM manipulation, and modern CSS styling.
+A growing collection of mini-projects built to practice Vanilla JavaScript, DOM manipulation, and modern UI design.
 
 <br>
 
@@ -14,7 +14,9 @@ A growing collection of mini-projects built to practice Vanilla JavaScript, DOM 
 
 ## 📖 About The Collection
 
-This repository is a continuous learning journey where I build small, interactive projects to master core JavaScript concepts. Each project focuses on a specific set of skills, from basic event listeners to advanced DOM manipulation.
+This repository is a continuous learning journey where I build small, interactive projects to master core JavaScript concepts. 
+
+To maximize my learning efficiency, **I wrote all the JavaScript logic and DOM manipulation from scratch myself**. However, to save time and focus on functionality, I used **AI assistance for generating the CSS (Glassmorphism, Dark Theme, and Animations)**. 
 
 As I continue my journey, new projects will be added regularly.
 
@@ -22,29 +24,33 @@ As I continue my journey, new projects will be added regularly.
 
 1.  **Theme Switcher**
     *   *Description:* Toggle between light and dark themes with smooth transitions.
-    *   *Tech:* HTML, CSS, Vanilla JavaScript
     *   [View Project](./01-Theme-Switcher/)
 
 2.  **Dynamic Rating System**
     *   *Description:* Hover over stars to set a dynamic rating with glowing effects.
-    *   *Tech:* HTML, CSS, Vanilla JavaScript
     *   [View Project](./02-Rating-System/)
 
 3.  **Character Counter**
     *   *Description:* Counts characters in real-time and shows a warning when exceeding the limit.
-    *   *Tech:* HTML, CSS, Vanilla JavaScript
     *   [View Project](./03-Character-Counter/)
 
 4.  **Simple Quiz App**
     *   *Description:* A basic quiz with immediate feedback and disabled states.
-    *   *Tech:* HTML, CSS, Vanilla JavaScript
     *   [View Project](./04-Quiz-App/)
+
+5.  **FAQ Accordion**
+    *   *Description:* An interactive accordion menu to show/hide answers.
+    *   [View Project](./05-FAQ-Accordion-menu/)
+
+6.  **Pop-Up Modal**
+    *   *Description:* A clean modal implementation with open/close logic.
+    *   [View Project](./06-Pop-Up/)
 
 ## 🧰 Built With
 
-*   HTML5
-*   CSS3 (Custom Properties, Animations, Glassmorphism)
-*   Vanilla JavaScript (DOM Manipulation, Event Listeners, Data Attributes)
+*   **HTML5**
+*   **CSS3** (AI-assisted: Custom Properties, Animations, Glassmorphism)
+*   **Vanilla JavaScript** (Self-written: DOM Manipulation, Event Listeners, Data Attributes, Array Methods)
 
 ---
 
