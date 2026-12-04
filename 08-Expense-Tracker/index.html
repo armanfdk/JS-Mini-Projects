@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <style>
+       /* ===== Reset & Base ===== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg: #0f172a;
+    --bg-gradient: radial-gradient(circle at 80% 20%, #1e1b4b 0%, #0f172a 60%);
+    --card-bg: rgba(30, 41, 59, 0.6);
+    --card-border: rgba(148, 163, 184, 0.15);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #34d399; /* Green for money/success */
+    --accent-glow: rgba(52, 211, 153, 0.3);
+    --danger: #f87171;
+    --radius: 16px;
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    background-image: var(--bg-gradient);
+    color: var(--text);
+    padding: 2rem;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 2.5rem;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+}
+
+h1 {
+    text-align: center;
+    font-size: 1.8rem;
+    background: linear-gradient(135deg, #34d399, #3b82f6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+#expense-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+#expense-form input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--text);
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    outline: none;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+#expense-form input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+#expense-form button {
+    padding: 0.8rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #0f172a;
+    background: linear-gradient(135deg, #34d399, #10b981);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform var(--transition), box-shadow var(--transition);
+    margin-top: 0.5rem;
+}
+
+#expense-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -6px var(--accent-glow);
+}
+
+h2 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    font-size: 1.3rem;
+    background: rgba(15, 23, 42, 0.4);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+}
+
+#total-amount {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 1.5rem;
+    text-shadow: 0 0 10px var(--accent-glow);
+}
+
+#expense-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-height: 250px;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+}
+
+/* Custom Scrollbar for list */
+#expense-list::-webkit-scrollbar {
+    width: 6px;
+}
+#expense-list::-webkit-scrollbar-thumb {
+    background: var(--card-border);
+    border-radius: 10px;
+}
+
+#expense-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.8rem 1rem;
+    background: rgba(15, 23, 42, 0.6);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    font-size: 1rem;
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+    .container {
+        padding: 1.5rem;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Expense Tracker</h1>
+        
+        <form id="expense-form">
+            <input type="text" id="expense-name" placeholder="Expense Name" required>
+            <input type="number" id="expense-amount" placeholder="Amount" required>
+            <button type="submit">Add Expense</button>
+        </form>
+
+        <h2>Total: $<span id="total-amount">0</span></h2>
+        
+        <ul id="expense-list">
+            <!-- آیتم‌ها اینجا اضافه میشن -->
+        </ul>
+    </div>
+
+    <script>
+      // ==========================================
+// PROJECT 2: EXPENSE TRACKER
+// ==========================================
+
+// Step 1: Select all elements from the DOM
+// - form (id="expense-form")
+// - input for name (id="expense-name")
+// - input for amount (id="expense-amount")
+// - ul list (id="expense-list")
+// - span for total (id="total-amount")
+
+
+// Step 2: Create an empty array to store expenses
+// Hint: let expenses = [];
+
+
+// Step 3: Create a function named 'updateUI'
+// Inside this function:
+// A) Clear the current list (list.innerHTML = '');
+// B) Use expenses.map() to loop through the array.
+//    For each expense, create an <li> element.
+//    Set its textContent to something like `${expense.name} - $${expense.amount}`.
+//    Append the <li> to the list.
+// C) Calculate the total amount using expenses.reduce().
+//    Hint: expenses.reduce((sum, item) => sum + Number(item.amount), 0)
+// D) Update the total span with the calculated total.
+
+
+// Step 4: Add a 'submit' event listener to the form
+
+
+// Step 5: Inside the submit event listener:
+// A) Prevent the page from refreshing (e.preventDefault());
+// B) Get the values from the name and amount inputs.
+// C) Create a new object with these values: { name: nameValue, amount: amountValue }
+// D) Push this object into the 'expenses' array.
+// E) Clear the input fields (set their value to '');
+// F) Call the updateUI() function to refresh the list and total.
+    </script>
+</body>
+</html>

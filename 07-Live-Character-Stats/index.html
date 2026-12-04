@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Character Stats</title>
+  <style>
+    /* ===== Reset & Base ===== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #0f172a;
+      --bg-gradient: radial-gradient(circle at 20% 20%, #1e1b4b 0%, #0f172a 60%);
+      --card-bg: rgba(30, 41, 59, 0.6);
+      --card-border: rgba(148, 163, 184, 0.15);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #818cf8;
+      --accent-glow: rgba(129, 140, 248, 0.4);
+      --radius: 16px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      background-image: var(--bg-gradient);
+      color: var(--text);
+      padding: 2rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 600px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      padding: 2.5rem;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 1.8rem;
+      background: linear-gradient(135deg, #a5b4fc, #f0abfc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 150px;
+      padding: 1rem;
+      font-family: inherit;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: var(--text);
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      resize: vertical;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    textarea::placeholder {
+      color: var(--muted);
+      opacity: 0.7;
+    }
+
+    .stats-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .stat-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(15, 23, 42, 0.4);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .stat-box:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .stat-box span {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+      text-shadow: 0 0 10px var(--accent-glow);
+    }
+
+    .stat-box p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 480px) {
+      .container {
+        padding: 1.5rem;
+      }
+
+      .stats-container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Live Text Stats</h1>
+    <textarea id="text-area" placeholder="Type something here..."></textarea>
+
+    <div class="stats-container">
+      <div class="stat-box">
+        <span id="char-count">0</span>
+        <p>Characters</p>
+      </div>
+      <div class="stat-box">
+        <span id="word-count">0</span>
+        <p>Words</p>
+      </div>
+      <div class="stat-box">
+        <span id="space-count">0</span>
+        <p>Spaces</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const myTextarea = document.getElementById('text-area');
+    const char = document.getElementById('char-count');
+    const word = document.getElementById('word-count');
+    const space = document.getElementById('space-count');
+
+
+    myTextarea.addEventListener('input', function (e) {
+      const text = e.target.value;
+      const charCount = text.length;
+      const spaceCount = text.split('').filter(char => char === ' ').length;
+      const wordCount = text.split(' ').filter(ch => ch !== '').length;
+      char.textContent = charCount;
+      word.textContent = wordCount;
+      space.textContent = spaceCount;
+
+
+
+    })
+
+  </script>
+</body>
+
+</html>
