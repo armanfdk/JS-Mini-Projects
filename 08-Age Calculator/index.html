@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Calculator</title>
+    <style>
+        /* --- ریست و متغیرهای پایه --- */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-color: #0f172a; /* رنگ پس‌زمینه اصلی (مثل بقیه پروژه‌ها) */
+            --card-bg: rgba(30, 41, 59, 0.7); /* پس‌زمینه شیشه‌ای کارت */
+            --card-border: rgba(255, 255, 255, 0.1);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-color: #8b5cf6; /* رنگ بنفش/آبی برای دکمه */
+            --accent-hover: #7c3aed;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            font-family: "Inter", "Segoe UI", sans-serif;
+            background-color: var(--bg-color);
+            /* یک گرادیانت ملایم در پس‌زمینه برای جذابیت بیشتر */
+            background-image: radial-gradient(circle at top right, rgba(139, 92, 246, 0.15), transparent 40%),
+                              radial-gradient(circle at bottom left, rgba(56, 189, 248, 0.1), transparent 40%);
+            color: var(--text-main);
+        }
+
+        /* --- استایل اینپوت‌ها --- */
+        input {
+            width: 100%;
+            max-width: 350px;
+            padding: 12px 16px;
+            margin-bottom: 12px;
+            font-size: 1rem;
+            color: var(--text-main);
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input::placeholder {
+            color: var(--text-muted);
+            text-transform: capitalize;
+        }
+
+        input:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+            background: rgba(15, 23, 42, 0.9);
+        }
+
+        /* --- استایل دکمه --- */
+        button {
+            width: 100%;
+            max-width: 350px;
+            padding: 14px;
+            margin-top: 8px;
+            margin-bottom: 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #ffffff;
+            background: var(--accent-color);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* --- استایل کارت نتیجه (شیشه‌ای) --- */
+        h2 {
+            width: 100%;
+            max-width: 400px;
+            padding: 24px;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        /* مخفی کردن کارت وقتی خالیه */
+        h2:empty {
+            display: none;
+        }
+
+        /* استایل خطوط داخل کارت */
+        h2 h3 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--text-main);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        h2 h3:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        h2 h3:first-child {
+            padding-top: 0;
+        }
+
+        /* --- انیمیشن ورود کارت --- */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <input type="text" placeholder="year">
+    <input type="text" placeholder="month">
+    <input type="text" placeholder="day">
+    <button onclick="myCalc()">calc</button>
+    <h2 id="demo"></h2>
+</body>
+<script>
+    const demo = document.getElementById('demo')
+    const inp = document.querySelectorAll('input')
+    let res = 0
+    function myCalc() {
+        let _now = new Date().getFullYear()
+
+        res = (_now - inp[0].value) * 365
+        res = res + ((12 - inp[1].value) * 30)
+        res = res + (30 - inp[2].value)
+
+        demo.innerHTML = `
+            <h3>your age is : ${_now - inp[0].value}</h3>
+            <h3>days of your life : ${res}</h3>
+            <h3>hours of your life : ${(res * 24)}</h3>
+            <h3>minutes of your life : ${(res * 24) * 60}</h3>
+            <h3>second of your life : ${(res * 24) * 3600}</h3>
+        `
+
+    }
+</script>
+
+</html>
