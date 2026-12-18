@@ -1,227 +1,442 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Expense Tracker</title>
-    <style>
-*, *::before, *::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Tracker</title>
 
-:root {
-    --bg: #0f172a;
-    --bg-gradient: radial-gradient(circle at 80% 20%, #1e1b4b 0%, #0f172a 60%);
-    --card-bg: rgba(30, 41, 59, 0.6);
-    --card-border: rgba(148, 163, 184, 0.15);
-    --text: #f1f5f9;
-    --muted: #94a3b8;
-    --accent: #34d399; 
-    --accent-glow: rgba(52, 211, 153, 0.3);
-    --danger: #f87171;
-    --radius: 16px;
-    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-body {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    background: var(--bg);
-    background-image: var(--bg-gradient);
-    color: var(--text);
-    padding: 2rem;
-}
-
-.container {
-    width: 100%;
-    max-width: 500px;
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    padding: 2.5rem;
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: var(--radius);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
-}
-
-h1 {
-    text-align: center;
-    font-size: 1.8rem;
-    background: linear-gradient(135deg, #34d399, #3b82f6);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-#expense-form {
-    display: flex;
-    flex-direction: column;
-    gap: 0.8rem;
-}
-
-#expense-form input {
-    width: 100%;
-    padding: 0.8rem 1rem;
-    font-family: inherit;
-    font-size: 1rem;
-    color: var(--text);
-    background: rgba(15, 23, 42, 0.5);
-    border: 1px solid var(--card-border);
-    border-radius: 10px;
-    outline: none;
-    transition: border-color var(--transition), box-shadow var(--transition);
-}
-
-#expense-form input:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-glow);
-}
-
-#expense-form button {
-    padding: 0.8rem;
-    font-size: 1rem;
-    font-weight: 600;
-    color: #0f172a;
-    background: linear-gradient(135deg, #34d399, #10b981);
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: transform var(--transition), box-shadow var(--transition);
-    margin-top: 0.5rem;
-}
-
-#expense-form button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px -6px var(--accent-glow);
-}
-
-h2 {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1rem;
-    font-size: 1.3rem;
-    background: rgba(15, 23, 42, 0.4);
-    border: 1px solid var(--card-border);
-    border-radius: 12px;
-}
-
-#total-amount {
-    color: var(--accent);
-    font-weight: 700;
-    font-size: 1.5rem;
-    text-shadow: 0 0 10px var(--accent-glow);
-}
-
-#expense-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    max-height: 250px;
-    overflow-y: auto;
-    padding-right: 0.5rem;
-}
-
-/* Custom Scrollbar for list */
-#expense-list::-webkit-scrollbar {
-    width: 6px;
-}
-#expense-list::-webkit-scrollbar-thumb {
-    background: var(--card-border);
-    border-radius: 10px;
-}
-
-#expense-list li {
-    display: flex;
-    justify-content: space-between;
-    padding: 0.8rem 1rem;
-    background: rgba(15, 23, 42, 0.6);
-    border-left: 4px solid var(--accent);
-    border-radius: 8px;
-    font-size: 1rem;
-    animation: fadeIn 0.3s ease-out;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(5px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-/* ===== Responsive ===== */
-@media (max-width: 480px) {
-    .container {
-        padding: 1.5rem;
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
-}
-    </style>
+
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      letter-spacing: 1px;
+      color: #f8fafc;
+    }
+
+    main {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .balance-section,
+    .summary-section,
+    .form-section,
+    .filter-section,
+    .list-section {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 1.2rem;
+    }
+
+    .balance-section {
+      text-align: center;
+    }
+
+    .balance-section h2 {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #94a3b8;
+      margin-bottom: 0.4rem;
+    }
+
+    #balance {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    .summary-section {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .income-box,
+    .expense-box {
+      flex: 1;
+      text-align: center;
+      padding: 0.8rem;
+      border-radius: 10px;
+    }
+
+    .income-box {
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .expense-box {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    .income-box h3,
+    .expense-box h3 {
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+      color: #cbd5e1;
+    }
+
+    #total-income {
+      color: #22c55e;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    #total-expense {
+      color: #ef4444;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    input,
+    select {
+      padding: 0.7rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: #38bdf8;
+    }
+
+    button {
+      padding: 0.75rem;
+      border-radius: 10px;
+      border: none;
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    button:hover {
+      background: #0ea5e9;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .filter-section {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      flex: 1;
+      background: #334155;
+      color: #e2e8f0;
+      font-size: 0.85rem;
+      padding: 0.55rem;
+    }
+
+    .filter-btn:hover {
+      background: #475569;
+    }
+
+    .filter-btn.active {
+      background: #38bdf8;
+      color: #0f172a;
+    }
+
+    #transaction-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .transaction-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 0.9rem;
+      border-radius: 10px;
+      background: #0f172a;
+      border-left: 4px solid #38bdf8;
+    }
+
+    .transaction-item.income {
+      border-left-color: #22c55e;
+    }
+
+    .transaction-item.expense {
+      border-left-color: #ef4444;
+    }
+
+    .transaction-title {
+      flex: 1;
+      font-size: 0.9rem;
+    }
+
+    .transaction-amount {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .transaction-item.income .transaction-amount {
+      color: #22c55e;
+    }
+
+    .transaction-item.expense .transaction-amount {
+      color: #ef4444;
+    }
+
+    .delete-btn {
+      background: transparent;
+      color: #ef4444;
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      font-size: 0.75rem;
+      padding: 0.35rem 0.6rem;
+    }
+
+    .delete-btn:hover {
+      background: rgba(239, 68, 68, 0.15);
+    }
+
+    #empty-state {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #64748b;
+      padding: 0.8rem 0;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 400px) {
+      .summary-section {
+        flex-direction: column;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-    <div class="container">
-        <h1>Expense Tracker</h1>
-        
-        <form id="expense-form">
-            <input type="text" id="expense-name" placeholder="Expense Name" required>
-            <input type="number" id="expense-amount" placeholder="Amount" required>
-            <button type="submit">Add Expense</button>
-        </form>
+  <header>
+    <h1>Expense Tracker</h1>
+  </header>
 
-        <h2>Total: $<span id="total-amount">0</span></h2>
-        
-        <ul id="expense-list">
-            <!-- آیتم‌ها اینجا اضافه میشن -->
+  <main>
+
+    <section class="balance-section">
+      <h2>Your Balance</h2>
+      <p id="balance">$0.00</p>
+    </section>
+
+    <section class="summary-section">
+      <div class="income-box">
+        <h3>Income</h3>
+        <p id="total-income">$0.00</p>
+      </div>
+
+      <div class="expense-box">
+        <h3>Expense</h3>
+        <p id="total-expense">$0.00</p>
+      </div>
+    </section>
+
+    <section class="form-section">
+      <form id="transaction-form">
+        <input type="text" id="title-input" placeholder="Title" required />
+
+        <input type="number" id="amount-input" placeholder="Amount" required />
+
+        <select id="type-select">
+          <option value="income">Income</option>
+          <option value="expense">Expense</option>
+        </select>
+
+        <button type="submit">Add Transaction</button>
+      </form>
+    </section>
+
+    <section class="filter-section">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="income">Income</button>
+      <button class="filter-btn" data-filter="expense">Expense</button>
+    </section>
+
+    <section class="list-section">
+      <ul id="transaction-list">
+
         </ul>
-    </div>
 
-    <script>
-      // ==========================================
-// PROJECT 2: EXPENSE TRACKER
-// ==========================================
+      <p id="empty-state">No transactions yet.</p>
+    </section>
 
-// Step 1: Select all elements from the DOM
-// - form (id="expense-form")
-// - input for name (id="expense-name")
-// - input for amount (id="expense-amount")
-// - ul list (id="expense-list")
-// - span for total (id="total-amount")
+  </main>
+
+  <script>
 
 
-
-// Step 2: Create an empty array to store expenses
-// Hint: let expenses = [];
-
-
-// Step 3: Create a function named 'updateUI'
-// Inside this function:
-// A) Clear the current list (list.innerHTML = '');
-// B) Use expenses.map() to loop through the array.
-//    For each expense, create an <li> element.
-//    Set its textContent to something like `${expense.name} - $${expense.amount}`.
-//    Append the <li> to the list.
-// C) Calculate the total amount using expenses.reduce().
-//    Hint: expenses.reduce((sum, item) => sum + Number(item.amount), 0)
-// D) Update the total span with the calculated total.
+    const myBalance = document.getElementById('balance');
+    const myTotalIncome = document.getElementById('total-income');
+    const myTotalExpense = document.getElementById('total-expense');
+    const myForm = document.getElementById('transaction-form');
+    const myTitleInput = document.getElementById('title-input');
+    const myAmountInput = document.getElementById('amount-input');
+    const myTypeSelectForm = document.getElementById('type-select');
+    const myTransactionUl = document.getElementById('transaction-list');
+    const myBtnFilters = document.querySelectorAll('.filter-btn');
+    const myEmptyState = document.getElementById('empty-state');
+    let myTransactions = [];
+    let currentFilter = "all";
 
 
-// Step 4: Add a 'submit' event listener to the form
+    const saved = localStorage.getItem('transactions');
+    if (saved) {
+      myTransactions = JSON.parse(saved);
+    }
+    const saveTransactions = function () {
+      localStorage.setItem('transactions', JSON.stringify(myTransactions));
+    }
+
+    const updateTotals = function () {
+      const justIncome = myTransactions.filter((o) => {
+        return o.type === "income";
+      })
+      const finalIncome = justIncome.reduce((acc, curr) => {
+        return acc + curr.amount;
+      }, 0)
+      const justExpense = myTransactions.filter((ob) => {
+        return ob.type === "expense";
+      })
+      const finalExpense = justExpense.reduce((acc, curr) => {
+        return acc + curr.amount;
+      }, 0)
+      const balance = finalIncome - finalExpense;
+      myBalance.textContent = `$${balance.toFixed(2)}`;
+      myTotalIncome.textContent = `$${finalIncome.toFixed(2)}`;
+      myTotalExpense.textContent = `$${finalExpense.toFixed(2)}`;
+
+    }
 
 
-// Step 5: Inside the submit event listener:
-// A) Prevent the page from refreshing (e.preventDefault());
-// B) Get the values from the name and amount inputs.
-// C) Create a new object with these values: { name: nameValue, amount: amountValue }
-// D) Push this object into the 'expenses' array.
-// E) Clear the input fields (set their value to '');
-// F) Call the updateUI() function to refresh the list and total.
-    </script>
+    const renderTransactions = function () {
+      myTransactionUl.innerHTML = "";
+      let visibleItem;
+      if (currentFilter === 'all') {
+        visibleItem = myTransactions;
+      } else if (currentFilter === 'income') {
+        visibleItem = myTransactions.filter((o) => {
+          return o.type === 'income';
+        })
+      } else {
+        visibleItem = myTransactions.filter((ob) => {
+          return ob.type === 'expense'
+        })
+
+      }
+      visibleItem.forEach((ab) => {
+        const li = document.createElement('li');
+        li.classList.add('transaction-item', ab.type);
+        const title = document.createElement('span');
+        title.classList.add('transaction-title');
+        title.textContent = `${ab.title}`;
+        const amount = document.createElement('span');
+        amount.classList.add('transaction-amount');
+        amount.textContent = `$${ab.amount.toFixed(2)}`;
+        const deleteBtn = document.createElement('button');
+        deleteBtn.classList.add('delete-btn');
+        deleteBtn.dataset.id = ab.id;
+        deleteBtn.textContent = 'Delete';
+        li.appendChild(title);
+        li.appendChild(amount);
+        li.appendChild(deleteBtn);
+        myTransactionUl.appendChild(li);
+      });
+      if (visibleItem.length === 0) {
+        myEmptyState.classList.remove('hidden');
+      } else { myEmptyState.classList.add('hidden') }
+
+    }
+
+    myForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = myTitleInput.value.trim();
+      const amount = Number(myAmountInput.value);
+      const type = myTypeSelectForm.value;
+      if (!title || isNaN(amount) || amount <= 0) return;
+      myTransactions.push({
+        id: Date.now(),
+        title: title,
+        amount: amount,
+        type: type
+      });
+      saveTransactions();
+      updateTotals();
+      renderTransactions();
+      myForm.reset();
+
+    })
+
+    myTransactionUl.addEventListener('click', ((e) => {
+      if (!e.target.classList.contains('delete-btn')) return;
+      const id = Number(e.target.dataset.id);
+      myTransactions = myTransactions.filter((t) => {
+        return t.id !== id;
+      });
+      saveTransactions();
+      updateTotals();
+      renderTransactions();
+    }))
+
+    myBtnFilters.forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        myBtnFilters.forEach((b) => {
+          b.classList.remove('active');
+        })
+        e.currentTarget.classList.add('active');
+        currentFilter = e.currentTarget.dataset.filter;
+        renderTransactions();
+
+      })
+    })
+
+
+    updateTotals();
+    renderTransactions();
+  </script>
 </body>
+
 </html>
