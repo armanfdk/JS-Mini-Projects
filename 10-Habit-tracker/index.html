@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habit Tracker</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      letter-spacing: 1px;
+      color: #f8fafc;
+    }
+
+    main {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .form-section,
+    .summary-section,
+    .list-section {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 1.2rem;
+    }
+
+    form {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    input {
+      flex: 1;
+      padding: 0.7rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #38bdf8;
+    }
+
+    button {
+      padding: 0.7rem 1rem;
+      border-radius: 10px;
+      border: none;
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    button:hover {
+      background: #0ea5e9;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .summary-section {
+      text-align: center;
+      font-size: 0.95rem;
+      color: #cbd5e1;
+    }
+
+    .summary-section strong {
+      color: #38bdf8;
+    }
+
+    #habit-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .habit-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.7rem 0.9rem;
+      border-radius: 10px;
+      background: #0f172a;
+      border-left: 4px solid #38bdf8;
+    }
+
+    .habit-item.done {
+      border-left-color: #22c55e;
+      opacity: 0.75;
+    }
+
+    .habit-title {
+      flex: 1;
+      font-size: 0.9rem;
+    }
+
+    .habit-item.done .habit-title {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+
+    .toggle-btn {
+      background: #334155;
+      color: #e2e8f0;
+      font-size: 0.75rem;
+      padding: 0.35rem 0.6rem;
+    }
+
+    .toggle-btn:hover {
+      background: #475569;
+    }
+
+    .habit-item.done .toggle-btn {
+      background: #22c55e;
+      color: #0f172a;
+    }
+
+    .delete-btn {
+      background: transparent;
+      color: #ef4444;
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      font-size: 0.75rem;
+      padding: 0.35rem 0.6rem;
+    }
+
+    .delete-btn:hover {
+      background: rgba(239, 68, 68, 0.15);
+    }
+
+    #empty-state {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #64748b;
+      padding: 0.8rem 0;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Habit Tracker</h1>
+  </header>
+
+  <main>
+
+    <section class="form-section">
+      <form id="habit-form">
+        <input type="text" id="habit-input" placeholder="New habit..." required />
+        <button type="submit">Add</button>
+      </form>
+    </section>
+
+    <section5 class="summary-section">
+      <p>Completed: <strong id="done-count">0</strong> / <strong id="total-count">0</strong></p>
+    </section5>
+
+    <section class="list-section">
+      <ul id="habit-list"></ul>
+      <p id="empty-state">No habits yet. Add one above!</p>
+    </section>
+
+  </main>
+
+  <script>
+
+    const myForm = document.getElementById('habit-form');
+    const inputInMyForm = document.getElementById('habit-input');
+    const myList = document.getElementById('habit-list');
+    const myEmptySpace = document.getElementById('empty-state');
+    const doneCounter = document.getElementById('done-count');
+    const totalCounter = document.getElementById('total-count');
+
+    let myHabits = [];
+    const habitsLocal = localStorage.getItem('habits');
+    if (habitsLocal) {
+      myHabits = JSON.parse(habitsLocal);
+    }
+
+    const saveHabits = function () {
+      localStorage.setItem('habits', JSON.stringify(myHabits));
+    }
+    const dateOfToday = function () {
+      return new Date().toISOString().split('T')[0];
+
+    }
+
+    const updateSummary = function () {
+      let x = myHabits.length;
+      let y = myHabits.filter((obj) => {
+        return obj.done === true;
+      })
+      totalCounter.textContent = x;
+      doneCounter.textContent = y.length;
+    }
+
+
+    const renderHabits = function () {
+      myList.innerHTML = '';
+      myHabits.forEach((obj) => {
+        const li = document.createElement('li');
+        li.classList.add('habit-item');
+        if (obj.done === true) {
+          li.classList.add('done');
+        }
+        const title = document.createElement('span');
+        title.classList.add('habit-title');
+        title.textContent = obj.title;
+        const toggleBtn = document.createElement('button');
+        toggleBtn.classList.add('toggle-btn');
+        toggleBtn.dataset.id = obj.id;
+        toggleBtn.textContent = obj.done ? 'Undo' : 'Done';
+        const deleteBtn = document.createElement('button');
+        deleteBtn.classList.add('delete-btn');
+        deleteBtn.textContent = 'Delete';
+        deleteBtn.dataset.id = obj.id;
+        li.appendChild(title);
+        li.appendChild(toggleBtn);
+        li.appendChild(deleteBtn);
+        myList.appendChild(li);
+      })
+      if (myHabits.length === 0) {
+        myEmptySpace.classList.remove('hidden')
+      } else { myEmptySpace.classList.add('hidden') };
+    }
+
+    myForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = inputInMyForm.value.trim();
+      if (!title) return;
+      const newHabit = { id: Date.now(), title: title, done: false, date: dateOfToday() };
+      myHabits.push(newHabit);
+      saveHabits();
+      updateSummary();
+      renderHabits();
+      myForm.reset();
+
+    })
+
+    myList.addEventListener('click', (e) => {
+      if (!e.target.classList.contains('toggle-btn')) return;
+      const id = Number(e.target.dataset.id);
+      let x = myHabits.find((obj) => {
+        return obj.id === id;
+      })
+      x.done = !x.done;
+      saveHabits();
+      updateSummary();
+      renderHabits();
+
+    })
+    myList.addEventListener('click', (s) => {
+      if (!s.target.classList.contains('delete-btn')) return;
+      const id = Number(s.target.dataset.id);
+      myHabits = myHabits.filter((o) => {
+        return o.id !== id;
+      })
+      saveHabits();
+      updateSummary();
+      renderHabits();
+    })
+
+
+    updateSummary();
+    renderHabits();
+  </script>
+</body>
+
+</html>
