@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bookmark Manager</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      letter-spacing: 1px;
+      color: #f8fafc;
+    }
+
+    main {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .form-section,
+    .search-section,
+    .list-section {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 1.2rem;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    input {
+      padding: 0.7rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #38bdf8;
+    }
+
+    button {
+      padding: 0.75rem;
+      border-radius: 10px;
+      border: none;
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    button:hover {
+      background: #0ea5e9;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    #bookmark-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .bookmark-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding: 0.8rem 0.9rem;
+      border-radius: 10px;
+      background: #0f172a;
+      border-left: 4px solid #38bdf8;
+    }
+
+    .bookmark-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .bookmark-url {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .bookmark-url:hover {
+      color: #38bdf8;
+    }
+
+    .bookmark-actions {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .edit-btn {
+      background: #334155;
+      color: #e2e8f0;
+      font-size: 0.75rem;
+      padding: 0.35rem 0.6rem;
+    }
+
+    .edit-btn:hover {
+      background: #475569;
+    }
+
+    .delete-btn {
+      background: transparent;
+      color: #ef4444;
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      font-size: 0.75rem;
+      padding: 0.35rem 0.6rem;
+    }
+
+    .delete-btn:hover {
+      background: rgba(239, 68, 68, 0.15);
+    }
+
+    #empty-state {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #64748b;
+      padding: 0.8rem 0;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Bookmark Manager</h1>
+  </header>
+
+  <main>
+
+    <section class="form-section">
+      <form id="bookmark-form">
+        <input type="text" id="title-input" placeholder="Title" required />
+        <input type="url" id="url-input" placeholder="https://example.com" required />
+        <button type="submit" id="submit-btn">Add Bookmark</button>
+      </form>
+    </section>
+
+    <section class="search-section">
+      <input type="text" id="search-input" placeholder="Search bookmarks..." />
+    </section>
+
+    <section class="list-section">
+      <ul id="bookmark-list"></ul>
+      <p id="empty-state">No bookmarks yet. Add one above!</p>
+    </section>
+
+  </main>
+
+  <script>
+    const myForm = document.getElementById('bookmark-form');
+    const myTitleInput = document.getElementById('title-input');
+    const myUrlInput = document.getElementById('url-input');
+    const mySearchInput = document.getElementById('search-input');
+    const myBookmarkList = document.getElementById('bookmark-list');
+    const myEmptySpace = document.getElementById('empty-state');
+    const mySubmitBtn = document.getElementById('submit-btn');
+
+    let myBookmarks = [];
+    let editingId = null;
+    const localBookmarks = localStorage.getItem('bookmarks');
+    if (localBookmarks) {
+      myBookmarks = JSON.parse(localBookmarks);
+    }
+    const saveBookmarks = function () {
+      localStorage.setItem('bookmarks', JSON.stringify(myBookmarks));
+    }
+
+
+    const renderBookmarks = function () {
+      myBookmarkList.innerHTML = '';
+      let visibleBookmark;
+      let searchValue = mySearchInput.value.trim().toLowerCase();
+      if (searchValue) {
+        visibleBookmark = myBookmarks.filter((obj) => {
+          return obj.title.toLowerCase().includes(searchValue) || obj.url.toLowerCase().includes(searchValue)
+        })
+      } else { visibleBookmark = myBookmarks };
+      visibleBookmark.forEach((o) => {
+        const li = document.createElement('li');
+        li.classList.add('bookmark-item');
+        const title = document.createElement('span');
+        title.classList.add('bookmark-title');
+        title.textContent = o.title;
+        const link = document.createElement('a');
+        link.classList.add('bookmark-url');
+        link.href = o.url;
+        link.target = '_blank';
+        link.textContent = o.url;
+        const actions = document.createElement('div');
+        actions.classList.add('bookmark-actions');
+        const editBtn = document.createElement('button');
+        editBtn.classList.add('edit-btn');
+        editBtn.dataset.id = o.id;
+        editBtn.textContent = 'Edit';
+        const deleteBtn = document.createElement('button');
+        deleteBtn.classList.add('delete-btn');
+        deleteBtn.dataset.id = o.id;
+        deleteBtn.textContent = 'Delete';
+        actions.appendChild(editBtn);
+        actions.appendChild(deleteBtn);
+        li.appendChild(title);
+        li.appendChild(link);
+        li.appendChild(actions);
+        myBookmarkList.appendChild(li);
+      })
+
+      if (visibleBookmark.length === 0) {
+        myEmptySpace.classList.remove('hidden')
+      } else { myEmptySpace.classList.add('hidden') };
+    }
+
+
+    myForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = myTitleInput.value.trim();
+      const link = myUrlInput.value.trim();
+      if (!link || !title) return;
+
+      if (editingId === null) {
+        const newobj = {
+          id: Date.now(),
+          title: title,
+          url: link
+        };
+        myBookmarks.push(newobj);
+      } else {
+        let bookItem = myBookmarks.find(obj => obj.id === editingId);
+        if (bookItem) {
+          bookItem.title = title;
+          bookItem.url = link;
+        }
+        editingId = null;
+        mySubmitBtn.textContent = 'Add Bookmark';
+      }
+
+      saveBookmarks();
+      renderBookmarks();
+      myForm.reset();
+
+    })
+
+    myBookmarkList.addEventListener('click', (e) => {
+      if (e.target.classList.contains('delete-btn')) {
+        const id = Number(e.target.dataset.id);
+        myBookmarks = myBookmarks.filter((objj) => {
+          return objj.id !== id;
+        })
+        saveBookmarks();
+        renderBookmarks();
+      }
+      if (e.target.classList.contains('edit-btn')) {
+        const id = Number(e.target.dataset.id);
+        let bookItem = myBookmarks.find((s) => s.id === id);
+        if (!bookItem) return;
+        myTitleInput.value = bookItem.title;
+        myUrlInput.value = bookItem.url;
+        editingId = id;
+        mySubmitBtn.textContent = 'Update Bookmark'
+      }
+    })
+    mySearchInput.addEventListener("input", () => {
+      renderBookmarks();
+    });
+    renderBookmarks();
+  </script>
+</body>
+
+</html>
