@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notes App</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      letter-spacing: 1px;
+      color: #f8fafc;
+    }
+
+    main {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .form-section,
+    .list-section {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 1.2rem;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    textarea {
+      padding: 0.7rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-size: 0.95rem;
+      outline: none;
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    textarea:focus {
+      border-color: #38bdf8;
+    }
+
+    button {
+      padding: 0.75rem;
+      border-radius: 10px;
+      border: none;
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    button:hover {
+      background: #0ea5e9;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    #note-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .note-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding: 0.8rem 0.9rem;
+      border-radius: 10px;
+      background: #0f172a;
+      border-left: 4px solid #38bdf8;
+    }
+
+    .note-text {
+      font-size: 0.9rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .note-actions {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .edit-btn {
+      background: #334155;
+      color: #e2e8f0;
+      font-size: 0.75rem;
+      padding: 0.35rem 0.6rem;
+    }
+
+    .edit-btn:hover {
+      background: #475569;
+    }
+
+    .delete-btn {
+      background: transparent;
+      color: #ef4444;
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      font-size: 0.75rem;
+      padding: 0.35rem 0.6rem;
+    }
+
+    .delete-btn:hover {
+      background: rgba(239, 68, 68, 0.15);
+    }
+
+    #empty-state {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #64748b;
+      padding: 0.8rem 0;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Notes App</h1>
+  </header>
+
+  <main>
+
+    <section class="form-section">
+      <form id="note-form">
+        <textarea id="note-input" placeholder="Write a note..." required></textarea>
+        <button type="submit" id="submit-btn">Add Note</button>
+      </form>
+    </section>
+
+    <section class="list-section">
+      <ul id="note-list"></ul>
+      <p id="empty-state">No notes yet. Add one above!</p>
+    </section>
+
+  </main>
+
+  <script>
+
+    const myForm = document.getElementById('note-form');
+    const myTextInput = document.getElementById('note-input');
+    const mySubmitBtn = document.getElementById('submit-btn');
+    const myList = document.getElementById('note-list');
+    const myEmptySpace = document.getElementById('empty-state');
+    let myNotes = [];
+    let editingId = null;
+    let saved = localStorage.getItem('notes');
+    if (saved) {
+      myNotes = JSON.parse(saved);
+    }
+    const saveNotes = function () {
+      localStorage.setItem('notes', JSON.stringify(myNotes));
+    }
+
+    const renderNotes = function () {
+      myList.innerHTML = '';
+      myNotes.forEach((o) => {
+        const li = document.createElement('li');
+        li.classList.add('note-item');
+        const paraph = document.createElement('p');
+        paraph.classList.add('note-text');
+        paraph.textContent = o.text;
+        const actionsDiv = document.createElement('div');
+        actionsDiv.classList.add('note-actions');
+        const editActBtn = document.createElement('button');
+        editActBtn.classList.add('edit-btn');
+        editActBtn.dataset.id = o.id;
+        editActBtn.textContent = 'Edit';
+        const deleteActBtn = document.createElement('button');
+        deleteActBtn.classList.add('delete-btn');
+        deleteActBtn.dataset.id = o.id;
+        deleteActBtn.textContent = 'Delete'
+        li.appendChild(paraph);
+        actionsDiv.appendChild(deleteActBtn);
+        actionsDiv.appendChild(editActBtn);
+        li.appendChild(actionsDiv);
+        myList.appendChild(li);
+      })
+      if (myNotes.length === 0) {
+        myEmptySpace.classList.remove('hidden')
+      } else { myEmptySpace.classList.add('hidden') }
+    }
+
+
+    myForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = myTextInput.value.trim();
+      if (!text) return;
+      if (editingId === null) {
+        const myobj = { id: Date.now(), text: text }
+        myNotes.push(myobj);
+      } else {
+        let editObj = myNotes.find((obj) => obj.id === editingId);
+        editObj.text = text;
+        editingId = null;
+        mySubmitBtn.textContent = 'Add Note';
+      }
+      saveNotes();
+      renderNotes();
+      myForm.reset();
+    })
+
+
+    myList.addEventListener('click', (e) => {
+      if (e.target.classList.contains('delete-btn')) {
+        const id = Number(e.target.dataset.id);
+        myNotes = myNotes.filter((ob) => ob.id !== id)
+        saveNotes();
+        renderNotes();
+      }
+      if (e.target.classList.contains('edit-btn')) {
+        const id = Number(e.target.dataset.id);
+        let item = myNotes.find((s) => s.id === id);
+        if (!item) return;
+        myTextInput.value = item.text;
+        editingId = id;
+        mySubmitBtn.textContent = 'Update Note';
+
+      }
+
+    })
+    renderNotes();
+  </script>
+</body>
+
+</html>
