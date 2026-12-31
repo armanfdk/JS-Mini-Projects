@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Interactive Image Cards</title>
+  <style>
+    :root {
+      --navy: #101d35;
+      --navy2: #1b2d4b;
+      --mustard: #d6a52b;
+      --cream: #f5f1e7;
+      --muted: #aab6c9;
+      --line: rgba(255, 255, 255, 0.13);
+      --panel: #1a2b47;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 0%, #263f65 0, transparent 36%),
+        var(--navy);
+      color: var(--cream);
+      font-family: "Segoe UI", Arial, sans-serif;
+      padding: 40px 20px;
+      transition: background 0.3s ease;
+    }
+
+    .page {
+      width: min(1100px, 100%);
+      margin: 0 auto;
+    }
+
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .brand {
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--mustard);
+      font-weight: 900;
+    }
+
+    h1 {
+      font-size: clamp(30px, 5vw, 46px);
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .lead {
+      color: var(--muted);
+      max-width: 700px;
+      line-height: 1.7;
+      margin-bottom: 30px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .panel {
+      background: linear-gradient(145deg, rgba(35, 56, 87, 0.96), rgba(22, 38, 62, 0.98));
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--mustard);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .panel h2 {
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    .stage {
+      min-height: 360px;
+      border: 1px dashed #62738d;
+      border-radius: 14px;
+      background: rgba(8, 18, 34, 0.35);
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      overflow: hidden;
+      perspective: 1000px;
+    }
+
+    .image-card {
+      position: relative;
+      width: 260px;
+      height: 320px;
+      border-radius: 16px;
+      background: #14243d;
+      border: 1px solid #627b9d;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.08s ease-out;
+      cursor: crosshair;
+    }
+
+    .image-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.65));
+      pointer-events: none;
+    }
+
+    .card-label {
+      position: absolute;
+      left: 14px;
+      bottom: 12px;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      color: var(--mustard);
+      font-weight: 800;
+      z-index: 2;
+    }
+
+    .card-glow {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(214, 165, 43, 0.4), transparent 70%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .image-card:hover .card-glow {
+      opacity: 1;
+    }
+
+    .image-card.pressed {
+      transform: scale(0.65);
+    }
+
+    .status-line {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    body.flash {
+      background:
+        radial-gradient(circle at 12% 0%, #d6a52b 0, transparent 60%),
+        #2b1f10;
+    }
+
+    body.flash .panel {
+      background: linear-gradient(145deg, rgba(214, 165, 43, 0.25), rgba(60, 40, 10, 0.9));
+      border-color: rgba(214, 165, 43, 0.5);
+    }
+
+    @media (max-width: 750px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="page">
+
+    <header class="topline">
+      <div class="brand">JS · Mouse Events Lab</div>
+    </header>
+
+    <h1>3D Interactive Image Cards</h1>
+    <p class="lead">
+      Move the mouse over each image to create a 3D tilt effect.
+      Click to change the page theme, and release to restore.
+    </p>
+
+    <div class="grid">
+
+      <section class="panel">
+        <div class="eyebrow">01 · 3D tilt card</div>
+        <h2>Image Card A</h2>
+
+        <div class="stage" id="stageA">
+          <div class="image-card" id="cardA">
+            <img src="images (1).jpg" alt="Image A">
+            <div class="card-overlay"></div>
+            <div class="card-glow" id="glowA"></div>
+            <span class="card-label">CARD A</span>
+          </div>
+        </div>
+
+        <div class="status-line" id="statusA">move mouse over the card</div>
+      </section>
+
+      <section class="panel">
+        <div class="eyebrow">02 · 3D tilt card</div>
+        <h2>Image Card B</h2>
+
+        <div class="stage" id="stageB">
+          <div class="image-card" id="cardB">
+            <img src="images.jpg" alt="Image B">
+            <div class="card-overlay"></div>
+            <div class="card-glow" id="glowB"></div>
+            <span class="card-label">CARD B</span>
+          </div>
+        </div>
+
+        <div class="status-line" id="statusB">move mouse over the card</div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <script>
+    const _cardA = document.getElementById('cardA');
+    const _cardB = document.getElementById('cardB');
+    const _glowA = document.getElementById('glowA');
+    const _glowB = document.getElementById('glowB');
+    const _statusA = document.getElementById('statusA');
+    const _statusB = document.getElementById('statusB');
+
+    [_cardA, _cardB].forEach((card, i) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateY = ((x - centerX) / centerX) * 12;
+        const rotateX = -((y - centerY) / centerY) * 12;
+
+        card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
+
+        const glow = i === 0 ? _glowA : _glowB;
+        const status = i === 0 ? _statusA : _statusB;
+
+        glow.style.left = (e.offsetX - 60) + 'px';
+        glow.style.top = (e.offsetY - 60) + 'px';
+        status.textContent = `rotateX: ${rotateX.toFixed(1)}deg, rotateY: ${rotateY.toFixed(1)}deg`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'rotateX(0) rotateY(0) scale(1)';
+
+        const glow = i === 0 ? _glowA : _glowB;
+        const status = i === 0 ? _statusA : _statusB;
+
+        glow.style.opacity = '';
+        status.textContent = 'rotateX: 0deg, rotateY: 0deg';
+      });
+
+      card.addEventListener('mousedown', (e) => {
+        card.classList.add('pressed');
+        document.body.classList.add('flash');
+
+        const status = i === 0 ? _statusA : _statusB;
+        status.textContent = `button: ${e.button}, buttons: ${e.buttons}`;
+      });
+    });
+
+    document.addEventListener('mouseup', () => {
+      [_cardA, _cardB].forEach((card) => card.classList.remove('pressed'));
+      document.body.classList.remove('flash');
+    });
+  </script>
+
+</body>
+
+</html>
